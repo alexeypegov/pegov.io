@@ -4,7 +4,18 @@
   <link href="https://fm.alexeypegov.com/short-atom.xml" rel="self" />
   <link href="https://fm.alexeypegov.com" />
   <id>https://fm.alexeypegov.com/</id>
-  <updated>2026-09-29T00:00:00+00:00</updated>
+  <updated>2026-12-08T00:00:00+00:00</updated>
+    <entry>
+      <title><![CDATA[Нэнси Грэй Роман]]></title>
+      <link href="https://fm.alexeypegov.com/2026-12-08-roman.html" />
+      <id>urn:uuid:c1865b3b-a987-3359-b912-95a8e46cd106</id>
+      <updated>2026-12-08T00:00:00+00:00</updated>
+      <content type="text"><![CDATA[Нэнси Грэй Роман]]></content>
+      <author>
+        <name>Алексей Пегов</name>
+        <email>iam@alexeypegov.com</email>
+      </author>
+    </entry>
     <entry>
       <title><![CDATA[Max Richter - Dona Nobis Pacem 2 - Angèle Dubeau & La Pietà]]></title>
       <link href="https://fm.alexeypegov.com/2026-09-29-leftovers.html" />
@@ -99,17 +110,6 @@
       <id>urn:uuid:61324ef7-f509-372e-988b-1cbc39d70873</id>
       <updated>2026-04-29T00:00:00+00:00</updated>
       <content type="text"><![CDATA[Roy Haynes, Phineas Newborn Jr., Paul Chambers - We Three (1959)]]></content>
-      <author>
-        <name>Алексей Пегов</name>
-        <email>iam@alexeypegov.com</email>
-      </author>
-    </entry>
-    <entry>
-      <title><![CDATA[Agendus 2026.2]]></title>
-      <link href="https://fm.alexeypegov.com/2026-04-22-agendus-2026.html" />
-      <id>urn:uuid:050e68a3-bbfa-3f32-88c1-33312fc92dab</id>
-      <updated>2026-04-22T00:00:00+00:00</updated>
-      <content type="text"><![CDATA[Agendus 2026.2]]></content>
       <author>
         <name>Алексей Пегов</name>
         <email>iam@alexeypegov.com</email>
