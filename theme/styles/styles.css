@@ -157,14 +157,21 @@ a:hover {
 
 a[href^="http"]:not([href*="fm.alexeypegov."]) {
   &::after {
-    /* plain text glyph (not an inline-block/masked box): it line-breaks like
-       a letter, so punctuation after the link stays on the same line;
-       \FE0E forces text (not emoji) presentation on iOS */
-    content: "\2197\FE0E";
+    /* Empty *inline* box drawn with padding + mask:
+       - not inline-block: WebKit allows a line break after an inline-block,
+         so ", " after the link could wrap to the next line;
+       - no text inside: underlines are drawn only under text, so the
+         link's underline doesn't run under the arrow;
+       - mask-size 100% 100%: WebKit paints any part of an inline box the
+         mask doesn't cover as solid (bars above/below); the SVG keeps the
+         arrow square and centered by itself. */
+    content: "";
+    padding-left: 0.75em;
     margin-left: 0.15em;
-    font-size: 0.8em;
-    color: var(--note-details-color);
-    line-height: 1;
+    background-color: var(--note-details-color);
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 9L9 3M4.5 3H9V7.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    mask-repeat: no-repeat;
+    mask-size: 100% 100%;
   }
 }
 
