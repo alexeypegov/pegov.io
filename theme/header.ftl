@@ -80,6 +80,7 @@
     <link rel="apple-touch-icon" href="i/favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="i/favicon-180.png">
     <link rel="apple-touch-icon" sizes="196x196" href="i/favicon-196.png">
+    <link rel="icon" type="image/svg+xml" href="i/favicon.svg">
     <link rel="shortcut icon" type="image/png" href="i/favicon-32.png">
     <link rel="stylesheet" type="text/css" href="styles/styles.css">
     <#list vars.feeds as feed>
