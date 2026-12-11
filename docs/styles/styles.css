@@ -47,9 +47,11 @@
   --note-details-color: color-mix(in srgb, CanvasText 35%, Canvas);
   --blockquote-border-color: #1e90ff;
   --blockquote-text-color: color-mix(in srgb, CanvasText 82%, Canvas);
-  --blockquote-background-color: color-mix(in srgb, CanvasText 8%, Canvas);
+  /* dark needs more: on pure-black Canvas (iOS) 8% is nearly invisible */
+  --blockquote-background-color: light-dark(color-mix(in srgb, CanvasText 8%, Canvas),
+      color-mix(in srgb, CanvasText 14%, Canvas));
   --image-background-color: color-mix(in srgb, CanvasText 5%, Canvas);
-  --pre-background-color: color-mix(in srgb, CanvasText 8%, Canvas);
+  --pre-background-color: var(--blockquote-background-color);
   /* dark needs more contrast for rules */
   --separator-color: light-dark(color-mix(in srgb, CanvasText 20%, Canvas),
       color-mix(in srgb, CanvasText 33%, Canvas));
