@@ -22,6 +22,7 @@
   --eldritch-violet: #8a69f7;       /* Vesper Violet (Dusk/light) */
   --eldritch-cyan: #04d1f9;         /* Watery Tomb Blue (dark) */
   --eldritch-teal: #0396b3;         /* Abyssal Teal */
+  --eldritch-blue: #5b73dc;         /* Faded Rune (Dusk/light) */
   --eldritch-green: #37f499;        /* Great Old One Green */
   --eldritch-pink: #f265b5;         /* Pustule Pink */
   --eldritch-orange: #f7c67f;       /* Dreaming Orange */
@@ -33,13 +34,12 @@
   --title-decoration-color: color-mix(in srgb, CanvasText 15%, Canvas);
   --subtitle-color: color-mix(in srgb, CanvasText 90%, Canvas);
   --background-color: Canvas;
-  /* light: Vesper Violet darkened a bit to keep AA contrast on white */
-  --link-color: light-dark(color-mix(in srgb, var(--eldritch-violet) 80%, black),
-      var(--eldritch-purple));
+  /* Faded Rune: darkened on light (5.0:1), lightened on dark (~5.5:1) for AA */
+  --link-color: light-dark(color-mix(in srgb, var(--eldritch-blue) 90%, black),
+      color-mix(in srgb, var(--eldritch-blue) 80%, white));
   --link-decoration-color: color-mix(in srgb, var(--link-color) 30%, Canvas);
-  /* light: Pustule Pink darkened to keep AA contrast on white */
-  --visited-color: light-dark(color-mix(in srgb, var(--eldritch-pink) 70%, black),
-      var(--eldritch-pink));
+  /* muted gray: dimmer than body text (72%) but still AA on white */
+  --visited-color: color-mix(in srgb, CanvasText 55%, Canvas);
   --visited-decoration-color: color-mix(in srgb, var(--visited-color) 30%, Canvas);
   --note-title-decoration-color: color-mix(in srgb, CanvasText 15%, Canvas);
   --note-details-color: color-mix(in srgb, CanvasText 35%, Canvas);
@@ -183,7 +183,7 @@ a[href^="http"]:not([href*="fm.alexeypegov."]) {
          arrow square and centered by itself. */
     content: "";
     padding-left: 0.75em;
-    margin-left: 0.15em;
+    margin-left: 0;
     background-color: var(--note-details-color);
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 9L9 3M4.5 3H9V7.5' fill='none' stroke='black' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     mask-repeat: no-repeat;
