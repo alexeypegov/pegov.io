@@ -64,7 +64,8 @@
 :root {
   /* size factor: 1.250 */
 
-  --base-size: 18px;
+  /* 20px ≈ 18px at 110% zoom, which reads right on a 27" monitor */
+  --base-size: 20px;
   --h1-size: 3.052rem;
   --h2-size: 2.441rem;
   --h3-size: 1.953rem;
@@ -352,7 +353,8 @@ main {
 
 article {
   width: var(--note-width);
-  max-width: 800px;
+  /* in rem so the column scales with --base-size (880px at 20px) */
+  max-width: 44rem;
 
   &~& {
     margin-top: 2.5rem;
