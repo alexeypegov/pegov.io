@@ -1,4 +1,64 @@
-@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+/* Raleway (SIL OFL 1.1), self-hosted variable woff2 from Google Fonts v37:
+   latin, latin-ext and cyrillic subsets, upright + italic */
+/* cyrillic */
+@font-face {
+  font-family: "Raleway";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/raleway-italic-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* latin-ext */
+@font-face {
+  font-family: "Raleway";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/raleway-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* latin */
+@font-face {
+  font-family: "Raleway";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/raleway-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* cyrillic */
+@font-face {
+  font-family: "Raleway";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/raleway-normal-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* latin-ext */
+@font-face {
+  font-family: "Raleway";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/raleway-normal-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* latin */
+@font-face {
+  font-family: "Raleway";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/raleway-normal-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 
 :root {
@@ -11,11 +71,10 @@
   --h4-size: 1.563rem;
   --h5-size: 1.25rem;
   --h6-size: 1rem;
-  --small-size: 0.8rem;
-  --font-family: "Raleway", fallback, sans-serif;
+  --font-family: "Raleway", sans-serif;
   --font-weight: 400;
   --font-title-weight: 500;
-  --title-font-family: "Raleway", fallback, sans-serif;
+  --title-font-family: "Raleway", sans-serif;
   color-scheme: light dark;
   /* Eldritch palette (https://github.com/eldritch-theme/eldritch) */
   --eldritch-purple: #a48cf2;       /* Lovecraft Purple (dark) */
@@ -45,12 +104,12 @@
   --visited-decoration-color: color-mix(in srgb, var(--visited-color) 30%, Canvas);
   --note-title-decoration-color: color-mix(in srgb, CanvasText 15%, Canvas);
   --note-details-color: color-mix(in srgb, CanvasText 35%, Canvas);
-  --blockquote-border-color: #1e90ff;
   --blockquote-text-color: color-mix(in srgb, CanvasText 82%, Canvas);
   /* dark needs more: on pure-black Canvas (iOS) 8% is nearly invisible */
   --blockquote-background-color: light-dark(color-mix(in srgb, CanvasText 8%, Canvas),
       color-mix(in srgb, CanvasText 14%, Canvas));
-  --image-background-color: color-mix(in srgb, CanvasText 5%, Canvas);
+  --image-background-color: light-dark(color-mix(in srgb, CanvasText 5%, Canvas),
+      color-mix(in srgb, CanvasText 10%, Canvas));
   --pre-background-color: var(--blockquote-background-color);
   /* dark needs more contrast for rules */
   --separator-color: light-dark(color-mix(in srgb, CanvasText 20%, Canvas),
@@ -58,13 +117,30 @@
   --note-width: 90%;
   --paging-text-color: color-mix(in srgb, CanvasText 30%, Canvas);
   --link-decoration-offset: 0.15em;
-  --link-decortion-thickness: 0.07em;
+  --link-decoration-thickness: 0.07em;
 }
 
-/* AccentColor is not supported everywhere; a var() can't fall back on its own */
-@supports (color: AccentColor) {
+/* light-dark() fallback (iOS < 17.5): a custom property holding an
+   unsupported function is invalid at computed-value time and becomes unset,
+   so a duplicate declaration can't act as a fallback; use @supports instead */
+@supports not (color: light-dark(#000, #fff)) {
   :root {
-    --blockquote-border-color: AccentColor;
+    --link-color: color-mix(in srgb, var(--eldritch-blue) 90%, black);
+    --visited-color: var(--eldritch-rune);
+    --blockquote-background-color: color-mix(in srgb, CanvasText 8%, Canvas);
+    --image-background-color: color-mix(in srgb, CanvasText 5%, Canvas);
+    --separator-color: color-mix(in srgb, CanvasText 20%, Canvas);
+  }
+
+  /* not nested in :root: older browsers lack nesting too */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --link-color: color-mix(in srgb, var(--eldritch-blue) 80%, white);
+      --visited-color: color-mix(in srgb, var(--eldritch-rune) 70%, white);
+      --blockquote-background-color: color-mix(in srgb, CanvasText 14%, Canvas);
+      --image-background-color: color-mix(in srgb, CanvasText 10%, Canvas);
+      --separator-color: color-mix(in srgb, CanvasText 33%, Canvas);
+    }
   }
 }
 
@@ -83,14 +159,13 @@
     --h4-size: 1.138rem;
     --h5-size: 1.067rem;
     --h6-size: 1rem;
-    --small-size: 0.937rem;
     --font-weight: 500;
     --font-title-weight: 500;
     --link-decoration-color: var(--link-color);
     --note-title-decoration-color: color-mix(in srgb, CanvasText 90%, Canvas);
     --note-width: 100%;
     --link-decoration-offset: 0.1em;
-    --link-decortion-thickness: 0.05em;
+    --link-decoration-thickness: 0.05em;
   }
 }
 
@@ -153,8 +228,15 @@ a[href] {
   color: var(--link-color);
   text-decoration-color: var(--link-decoration-color);
   text-underline-offset: var(--link-decoration-offset);
-  text-decoration-thickness: var(--link-decortion-thickness);
+  text-decoration-thickness: var(--link-decoration-thickness);
   overflow-wrap: break-word;
+  transition: text-decoration-color 0.15s;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 /* :visited can't set custom properties, but can read ones set on :root */
@@ -175,7 +257,7 @@ a:hover {
   text-decoration-color: var(--visited-color);
 }
 
-a[href^="http"]:not([href*="fm.alexeypegov."]) {
+article a[href^="http"]:not([href*="fm.alexeypegov."]) {
   &::after {
     /* Empty *inline* box drawn with padding + mask:
        - not inline-block: WebKit allows a line break after an inline-block,
@@ -198,7 +280,7 @@ a[href^="http"]:not([href*="fm.alexeypegov."]) {
 hr {
   margin: 1rem 0;
   border: 0;
-  border-bottom: 1px dashed var(--text-color);
+  border-bottom: 1px dashed var(--separator-color);
   background: transparent;
 }
 
@@ -297,14 +379,7 @@ article {
     color: var(--title-color);
     font-size: var(--h4-size);
     font-family: var(--title-font-family);
-  }
 
-  &>h3 {
-    padding-top: 2rem;
-    color: var(--subtitle-color);
-  }
-
-  &>h2 {
     &>a[href] {
       color: var(--title-color);
       text-decoration-color: var(--note-title-decoration-color);
@@ -314,6 +389,11 @@ article {
         text-decoration-color: var(--title-color);
       }
     }
+  }
+
+  &>h3 {
+    padding-top: 2rem;
+    color: var(--subtitle-color);
   }
 
   &>.sub {
@@ -397,6 +477,7 @@ article {
     iframe {
       width: 100%;
       height: 100%;
+      border: 0;
     }
   }
 
@@ -456,10 +537,7 @@ blockquote {
   hanging-punctuation: first last;
 
   @media (width <=599px) {
-    box-sizing: border-box;
-    width: calc(100% + 2rem);
-    margin-left: -1rem;
-    margin-right: 0;
+    margin-inline: -1rem;
     padding: 1rem;
     /* narrow column: justify creates rivers, use ragged-right */
     text-align: start;

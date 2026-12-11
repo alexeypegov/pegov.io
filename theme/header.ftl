@@ -82,6 +82,7 @@
     <link rel="apple-touch-icon" sizes="196x196" href="i/favicon-196.png">
     <link rel="icon" type="image/svg+xml" href="i/favicon.svg">
     <link rel="shortcut icon" type="image/png" href="i/favicon-32.png">
+    <link rel="preload" href="styles/fonts/raleway-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" type="text/css" href="styles/styles.css">
     <#list vars.feeds as feed>
     <link rel="alternate" type="application/atom+xml" title="${feed.name}" href="${feed.url}">
