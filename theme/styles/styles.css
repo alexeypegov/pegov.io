@@ -17,14 +17,30 @@
   --font-title-weight: 500;
   --title-font-family: "Raleway", fallback, sans-serif;
   color-scheme: light dark;
+  /* Eldritch palette (https://github.com/eldritch-theme/eldritch) */
+  --eldritch-purple: #a48cf2;       /* Lovecraft Purple (dark) */
+  --eldritch-violet: #8a69f7;       /* Vesper Violet (Dusk/light) */
+  --eldritch-cyan: #04d1f9;         /* Watery Tomb Blue (dark) */
+  --eldritch-teal: #0396b3;         /* Abyssal Teal */
+  --eldritch-green: #37f499;        /* Great Old One Green */
+  --eldritch-pink: #f265b5;         /* Pustule Pink */
+  --eldritch-orange: #f7c67f;       /* Dreaming Orange */
+  --eldritch-red: #f16c75;          /* R'lyeh Red */
+  --eldritch-yellow: #f1fc79;       /* Gold of Yuggoth */
   /* colors: system colors mixed by % of text into background */
   --text-color: color-mix(in srgb, CanvasText 72%, Canvas);
   --title-color: color-mix(in srgb, CanvasText 90%, Canvas);
   --title-decoration-color: color-mix(in srgb, CanvasText 15%, Canvas);
   --subtitle-color: color-mix(in srgb, CanvasText 90%, Canvas);
   --background-color: Canvas;
-  --link-color: LinkText;
-  --link-decoration-color: color-mix(in srgb, LinkText 30%, Canvas);
+  /* light: Vesper Violet darkened a bit to keep AA contrast on white */
+  --link-color: light-dark(color-mix(in srgb, var(--eldritch-violet) 80%, black),
+      var(--eldritch-purple));
+  --link-decoration-color: color-mix(in srgb, var(--link-color) 30%, Canvas);
+  /* light: Pustule Pink darkened to keep AA contrast on white */
+  --visited-color: light-dark(color-mix(in srgb, var(--eldritch-pink) 70%, black),
+      var(--eldritch-pink));
+  --visited-decoration-color: color-mix(in srgb, var(--visited-color) 30%, Canvas);
   --note-title-decoration-color: color-mix(in srgb, CanvasText 15%, Canvas);
   --note-details-color: color-mix(in srgb, CanvasText 35%, Canvas);
   --blockquote-border-color: #1e90ff;
@@ -66,7 +82,7 @@
     --small-size: 0.937rem;
     --font-weight: 500;
     --font-title-weight: 500;
-    --link-decoration-color: LinkText;
+    --link-decoration-color: var(--link-color);
     --note-title-decoration-color: color-mix(in srgb, CanvasText 90%, Canvas);
     --note-width: 100%;
     --link-decoration-offset: 0.1em;
@@ -137,13 +153,13 @@ a[href] {
   overflow-wrap: break-word;
 }
 
-/* only color properties work in :visited, custom properties are ignored */
+/* :visited can't set custom properties, but can read ones set on :root */
 .text a[href]:visited {
-  color: VisitedText;
-  text-decoration-color: color-mix(in srgb, VisitedText 30%, Canvas);
+  color: var(--visited-color);
+  text-decoration-color: var(--visited-decoration-color);
 
   @media (width <=599px) {
-    text-decoration-color: VisitedText;
+    text-decoration-color: var(--visited-color);
   }
 }
 
@@ -152,7 +168,7 @@ a:hover {
 }
 
 .text a[href]:visited:hover {
-  text-decoration-color: VisitedText;
+  text-decoration-color: var(--visited-color);
 }
 
 a[href^="http"]:not([href*="fm.alexeypegov."]) {
@@ -169,7 +185,7 @@ a[href^="http"]:not([href*="fm.alexeypegov."]) {
     padding-left: 0.75em;
     margin-left: 0.15em;
     background-color: var(--note-details-color);
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 9L9 3M4.5 3H9V7.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 9L9 3M4.5 3H9V7.5' fill='none' stroke='black' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     mask-repeat: no-repeat;
     mask-size: 100% 100%;
   }
