@@ -23,6 +23,7 @@
   --eldritch-cyan: #04d1f9;         /* Watery Tomb Blue (dark) */
   --eldritch-teal: #0396b3;         /* Abyssal Teal */
   --eldritch-blue: #5b73dc;         /* Faded Rune (Dusk/light) */
+  --eldritch-rune: #506299;         /* Forgotten Rune */
   --eldritch-green: #37f499;        /* Great Old One Green */
   --eldritch-pink: #f265b5;         /* Pustule Pink */
   --eldritch-orange: #f7c67f;       /* Dreaming Orange */
@@ -38,8 +39,9 @@
   --link-color: light-dark(color-mix(in srgb, var(--eldritch-blue) 90%, black),
       color-mix(in srgb, var(--eldritch-blue) 80%, white));
   --link-decoration-color: color-mix(in srgb, var(--link-color) 30%, Canvas);
-  /* muted gray: dimmer than body text (72%) but still AA on white */
-  --visited-color: color-mix(in srgb, CanvasText 55%, Canvas);
+  /* Forgotten Rune: as is on light (5.9:1), lightened on dark (~5.3:1) for AA */
+  --visited-color: light-dark(var(--eldritch-rune),
+      color-mix(in srgb, var(--eldritch-rune) 70%, white));
   --visited-decoration-color: color-mix(in srgb, var(--visited-color) 30%, Canvas);
   --note-title-decoration-color: color-mix(in srgb, CanvasText 15%, Canvas);
   --note-details-color: color-mix(in srgb, CanvasText 35%, Canvas);
