@@ -95,14 +95,11 @@
   --title-decoration-color: color-mix(in srgb, CanvasText 15%, Canvas);
   --subtitle-color: color-mix(in srgb, CanvasText 90%, Canvas);
   --background-color: Canvas;
-  /* Faded Rune: darkened on light (5.0:1), lightened on dark (~5.5:1) for AA */
+  /* Faded Rune darkened on light (5.0:1), Forgotten Rune lightened on dark
+     (~5.3:1) for AA */
   --link-color: light-dark(color-mix(in srgb, var(--eldritch-blue) 90%, black),
-      color-mix(in srgb, var(--eldritch-blue) 80%, white));
-  --link-decoration-color: color-mix(in srgb, var(--link-color) 30%, Canvas);
-  /* Forgotten Rune: as is on light (5.9:1), lightened on dark (~5.3:1) for AA */
-  --visited-color: light-dark(var(--eldritch-rune),
       color-mix(in srgb, var(--eldritch-rune) 70%, white));
-  --visited-decoration-color: color-mix(in srgb, var(--visited-color) 30%, Canvas);
+  --link-decoration-color: color-mix(in srgb, var(--link-color) 30%, Canvas);
   --note-title-decoration-color: color-mix(in srgb, CanvasText 15%, Canvas);
   --note-details-color: color-mix(in srgb, CanvasText 35%, Canvas);
   --blockquote-text-color: color-mix(in srgb, CanvasText 82%, Canvas);
@@ -127,7 +124,6 @@
 @supports not (color: light-dark(#000, #fff)) {
   :root {
     --link-color: color-mix(in srgb, var(--eldritch-blue) 90%, black);
-    --visited-color: var(--eldritch-rune);
     --blockquote-background-color: color-mix(in srgb, CanvasText 8%, Canvas);
     --image-background-color: color-mix(in srgb, CanvasText 5%, Canvas);
     --separator-color: color-mix(in srgb, CanvasText 20%, Canvas);
@@ -136,8 +132,7 @@
   /* not nested in :root: older browsers lack nesting too */
   @media (prefers-color-scheme: dark) {
     :root {
-      --link-color: color-mix(in srgb, var(--eldritch-blue) 80%, white);
-      --visited-color: color-mix(in srgb, var(--eldritch-rune) 70%, white);
+      --link-color: color-mix(in srgb, var(--eldritch-rune) 70%, white);
       --blockquote-background-color: color-mix(in srgb, CanvasText 14%, Canvas);
       --image-background-color: color-mix(in srgb, CanvasText 10%, Canvas);
       --separator-color: color-mix(in srgb, CanvasText 33%, Canvas);
@@ -240,22 +235,8 @@ a[href] {
   border-radius: 2px;
 }
 
-/* :visited can't set custom properties, but can read ones set on :root */
-.text a[href]:visited {
-  color: var(--visited-color);
-  text-decoration-color: var(--visited-decoration-color);
-
-  @media (width <=599px) {
-    text-decoration-color: var(--visited-color);
-  }
-}
-
 a:hover {
   text-decoration-color: var(--link-color);
-}
-
-.text a[href]:visited:hover {
-  text-decoration-color: var(--visited-color);
 }
 
 article a[href^="http"]:not([href*="fm.alexeypegov."]) {
