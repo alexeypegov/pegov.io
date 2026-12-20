@@ -4,7 +4,18 @@
   <link href="https://fm.alexeypegov.com/short-atom.xml" rel="self" />
   <link href="https://fm.alexeypegov.com" />
   <id>https://fm.alexeypegov.com/</id>
-  <updated>2026-12-16T00:00:00+00:00</updated>
+  <updated>2026-12-20T00:00:00+00:00</updated>
+    <entry>
+      <title><![CDATA[Минотавр, 2026]]></title>
+      <link href="https://fm.alexeypegov.com/2026-12-20-minotaur.html" />
+      <id>urn:uuid:e0072a53-f37f-344c-bf8a-18dd133173f5</id>
+      <updated>2026-12-20T00:00:00+00:00</updated>
+      <content type="text"><![CDATA[Минотавр, 2026]]></content>
+      <author>
+        <name>Алексей Пегов</name>
+        <email>iam@alexeypegov.com</email>
+      </author>
+    </entry>
     <entry>
       <title><![CDATA[J.S. Bach - Toccata and Fugue in D minor BWV 565 / Liene Andreta Kalnciema live at Riga Cathedral ]]></title>
       <link href="https://fm.alexeypegov.com/2026-12-16-toccata-and-fugue-in-d-minor.html" />
@@ -99,17 +110,6 @@
       <id>urn:uuid:9b8cbeb2-1219-321d-a47e-4bd49e514361</id>
       <updated>2026-07-12T00:00:00+00:00</updated>
       <content type="text"><![CDATA[Почему тигры оранжевые]]></content>
-      <author>
-        <name>Алексей Пегов</name>
-        <email>iam@alexeypegov.com</email>
-      </author>
-    </entry>
-    <entry>
-      <title><![CDATA[Восстановление 20-летней Сеги Дримкаст]]></title>
-      <link href="https://fm.alexeypegov.com/2026-04-30-sega-dreamcast-restoration.html" />
-      <id>urn:uuid:d9a52ad9-44ed-308f-a758-3e36b0ae7f84</id>
-      <updated>2026-04-30T00:00:00+00:00</updated>
-      <content type="text"><![CDATA[Восстановление 20-летней Сеги Дримкаст]]></content>
       <author>
         <name>Алексей Пегов</name>
         <email>iam@alexeypegov.com</email>

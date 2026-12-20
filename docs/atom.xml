@@ -4,7 +4,24 @@
   <link href="https://fm.alexeypegov.com/atom.xml" rel="self" />
   <link href="https://fm.alexeypegov.com" />
   <id>https://fm.alexeypegov.com/</id>
-  <updated>2026-12-16T00:00:00+00:00</updated>
+  <updated>2026-12-20T00:00:00+00:00</updated>
+    <entry>
+      <title><![CDATA[Минотавр, 2026]]></title>
+      <link href="https://fm.alexeypegov.com/2026-12-20-minotaur.html" />
+      <id>urn:uuid:e0072a53-f37f-344c-bf8a-18dd133173f5</id>
+      <updated>2026-12-20T00:00:00+00:00</updated>
+      <content type="html">
+<![CDATA[
+<p><img src="https://fm.alexeypegov.com/images/minotaur-2026.webp" alt="Минотавр, 2026" /></p>
+<p>Очень хорошее <a href="https://www.imdb.com/title/tt37118301">кино</a>.</p>
+
+]]>
+      </content>
+      <author>
+        <name>Алексей Пегов</name>
+        <email>iam@alexeypegov.com</email>
+      </author>
+    </entry>
     <entry>
       <title><![CDATA[J.S. Bach - Toccata and Fugue in D minor BWV 565 / Liene Andreta Kalnciema live at Riga Cathedral ]]></title>
       <link href="https://fm.alexeypegov.com/2026-12-16-toccata-and-fugue-in-d-minor.html" />
@@ -163,23 +180,6 @@
       <content type="html">
 <![CDATA[
 <p>Прочитал увлекательную <a href="https://moultano.wordpress.com/2026/06/19/where-to-find-the-colors-your-screen-cant-show-you/">статью про цвет</a> (eng.), из которой я, кроме всего прочего, узнал почему тигры оранжевые. Оказалось, что их основная добыча (парнокопытные вроде косуль), обладает <a href="https://ru.wikipedia.org/wiki/%D0%94%D0%B8%D1%85%D1%80%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5_%D0%B7%D1%80%D0%B5%D0%BD%D0%B8%D0%B5">дихроматическим зрением</a>, поэтому и оранжевый, и зеленый для нее выглядят одинаково. Это для нас, трихроматиков, тигры такие яркие, а для косуль ничем не отличаются от травы вокруг. Ну а не зеленые они, потому что организму млекопитающих <a href="https://en.wikipedia.org/wiki/Amelanism">проще синтезировать оранжевый или коричневый пигмент, чем зеленый</a>, ну а если результат один, то зачем упарываться в зеленый? (хотя, согласитесь, было бы прикольно увидеть зеленого тигра!)</p>
-
-]]>
-      </content>
-      <author>
-        <name>Алексей Пегов</name>
-        <email>iam@alexeypegov.com</email>
-      </author>
-    </entry>
-    <entry>
-      <title><![CDATA[Восстановление 20-летней Сеги Дримкаст]]></title>
-      <link href="https://fm.alexeypegov.com/2026-04-30-sega-dreamcast-restoration.html" />
-      <id>urn:uuid:d9a52ad9-44ed-308f-a758-3e36b0ae7f84</id>
-      <updated>2026-04-30T00:00:00+00:00</updated>
-      <content type="html">
-<![CDATA[
-<p><div class="media" data-rovider="YouTube"><iframe width="200" height="113" src="https://www.youtube.com/embed/2HKe4tbp_sk?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="💣Exploded &amp; Forgotten: Ultimate Restoration🛠️💎RARE Hello Kitty Sega Dreamcast After 20 Years"></iframe></div></p>
-<p>Саша прислал видос, чтобы показать, какие бывают девайсы для удаления припоя, а я залип.</p>
 
 ]]>
       </content>
