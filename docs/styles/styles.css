@@ -78,21 +78,31 @@
   --title-font-family: "Raleway", sans-serif;
   color-scheme: light dark;
   /* Eldritch palette (https://github.com/eldritch-theme/eldritch) */
-  --eldritch-purple: #a48cf2;       /* Lovecraft Purple (dark) */
-  --eldritch-violet: #8a69f7;       /* Vesper Violet (Dusk/light) */
-  --eldritch-cyan: #04d1f9;         /* Watery Tomb Blue (dark) */
-  --eldritch-teal: #0396b3;         /* Abyssal Teal */
-  --eldritch-blue: #5b73dc;         /* Faded Rune (Dusk/light) */
-  --eldritch-rune: #506299;         /* Forgotten Rune */
-  --eldritch-green: #37f499;        /* Great Old One Green */
-  --eldritch-pink: #f265b5;         /* Pustule Pink */
-  --eldritch-orange: #f7c67f;       /* Dreaming Orange */
-  --eldritch-red: #f16c75;          /* R'lyeh Red */
-  --eldritch-yellow: #f1fc79;       /* Gold of Yuggoth */
+  --eldritch-purple: #a48cf2;
+  /* Lovecraft Purple (dark) */
+  --eldritch-violet: #8a69f7;
+  /* Vesper Violet (Dusk/light) */
+  --eldritch-cyan: #04d1f9;
+  /* Watery Tomb Blue (dark) */
+  --eldritch-teal: #0396b3;
+  /* Abyssal Teal */
+  --eldritch-blue: #5b73dc;
+  /* Faded Rune (Dusk/light) */
+  --eldritch-rune: #506299;
+  /* Forgotten Rune */
+  --eldritch-green: #37f499;
+  /* Great Old One Green */
+  --eldritch-pink: #f265b5;
+  /* Pustule Pink */
+  --eldritch-orange: #f7c67f;
+  /* Dreaming Orange */
+  --eldritch-red: #f16c75;
+  /* R'lyeh Red */
+  --eldritch-yellow: #f1fc79;
+  /* Gold of Yuggoth */
   /* colors: system colors mixed by % of text into background */
   --text-color: color-mix(in srgb, CanvasText 72%, Canvas);
   --title-color: color-mix(in srgb, CanvasText 90%, Canvas);
-  --title-decoration-color: color-mix(in srgb, CanvasText 15%, Canvas);
   --subtitle-color: color-mix(in srgb, CanvasText 90%, Canvas);
   --background-color: Canvas;
   /* Faded Rune darkened on light (5.0:1), Forgotten Rune lightened on dark
@@ -100,7 +110,6 @@
   --link-color: light-dark(color-mix(in srgb, var(--eldritch-blue) 90%, black),
       color-mix(in srgb, var(--eldritch-rune) 70%, white));
   --link-decoration-color: color-mix(in srgb, var(--link-color) 30%, Canvas);
-  --note-title-decoration-color: color-mix(in srgb, CanvasText 15%, Canvas);
   --note-details-color: color-mix(in srgb, CanvasText 35%, Canvas);
   --blockquote-text-color: color-mix(in srgb, CanvasText 82%, Canvas);
   /* dark needs more: on pure-black Canvas (iOS) 8% is nearly invisible */
@@ -109,13 +118,15 @@
   --image-background-color: light-dark(color-mix(in srgb, CanvasText 5%, Canvas),
       color-mix(in srgb, CanvasText 10%, Canvas));
   --pre-background-color: var(--blockquote-background-color);
-  /* dark needs more contrast for rules */
+  /* rules, the note divider and title underlines; dark needs more contrast */
   --separator-color: light-dark(color-mix(in srgb, CanvasText 20%, Canvas),
       color-mix(in srgb, CanvasText 33%, Canvas));
   --note-width: 90%;
   --paging-text-color: color-mix(in srgb, CanvasText 30%, Canvas);
-  --link-decoration-offset: 0.15em;
-  --link-decoration-thickness: 0.07em;
+  /* both grow with the text (em); thickness never drops below 0.1rem so
+     small text keeps a visible line */
+  --link-decoration-offset: 0.2em;
+  --link-decoration-thickness: max(0.1rem, 0.06em);
 }
 
 /* light-dark() fallback (iOS < 17.5): a custom property holding an
@@ -156,12 +167,8 @@
     --h5-size: 1.067rem;
     --h6-size: 1rem;
     --font-weight: 500;
-    --font-title-weight: 500;
-    --link-decoration-color: var(--link-color);
-    --note-title-decoration-color: color-mix(in srgb, CanvasText 90%, Canvas);
     --note-width: 100%;
-    --link-decoration-offset: 0.1em;
-    --link-decoration-thickness: 0.05em;
+    --link-decoration-color: var(--link-color);
   }
 }
 
@@ -239,7 +246,8 @@ a:hover {
   text-decoration-color: var(--link-color);
 }
 
-article a[href^="http"]:not([href*="fm.alexeypegov."]) {
+/* external links: anything off the blog's own domain */
+a[href^="http"]:not([href*="//fm.alexeypegov.com"]) {
   &::after {
     /* Empty *inline* box drawn with padding + mask:
        - not inline-block: WebKit allows a line break after an inline-block,
@@ -251,7 +259,6 @@ article a[href^="http"]:not([href*="fm.alexeypegov."]) {
          arrow square and centered by itself. */
     content: "";
     padding-left: 0.75em;
-    margin-left: 0;
     background-color: var(--note-details-color);
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 9L9 3M4.5 3H9V7.5' fill='none' stroke='black' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     mask-repeat: no-repeat;
@@ -280,14 +287,9 @@ header {
 
     &>a[href] {
       color: var(--title-color);
-      text-decoration-color: var(--title-decoration-color);
-      text-underline-offset: 0.2em;
+      text-decoration-color: var(--separator-color);
 
       &:hover {
-        text-decoration-color: var(--title-color);
-      }
-
-      @media (width <=599px) {
         text-decoration-color: var(--title-color);
       }
     }
@@ -300,14 +302,9 @@ header {
 
     a[href] {
       color: var(--title-color);
-      text-decoration-color: var(--title-decoration-color);
-      text-underline-offset: 0.2em;
+      text-decoration-color: var(--separator-color);
 
       &:hover {
-        text-decoration-color: var(--title-color);
-      }
-
-      @media (width <=599px) {
         text-decoration-color: var(--title-color);
       }
     }
@@ -349,7 +346,7 @@ article {
       display: block;
       text-align: center;
       font-size: var(--h2-size);
-      color: var(--title-decoration-color);
+      color: var(--separator-color);
       margin-bottom: 2.5rem;
 
       @media (width <=599px) {
@@ -365,8 +362,7 @@ article {
 
     &>a[href] {
       color: var(--title-color);
-      text-decoration-color: var(--note-title-decoration-color);
-      text-underline-offset: 0.2em;
+      text-decoration-color: var(--separator-color);
 
       &:hover {
         text-decoration-color: var(--title-color);
@@ -388,12 +384,16 @@ article {
       color: var(--note-details-color);
     }
 
-    .tags::before {
-      content: "·";
+    a[href] {
+      text-decoration-color: var(--separator-color);
+
+      &:hover {
+        text-decoration-color: var(--title-color);
+      }
     }
 
-    @media (width <=599px) {
-      margin-left: 0;
+    .tags::before {
+      content: "·";
     }
   }
 
@@ -424,21 +424,11 @@ article {
   }
 
   &.object {
-    text-align: left;
-
     .sub {
       margin-bottom: 0.5rem;
 
       time {
         color: var(--title-color);
-      }
-
-      a {
-        text-decoration-color: var(--note-title-decoration-color);
-
-        &:hover {
-          text-decoration-color: var(--title-color);
-        }
       }
     }
   }
@@ -484,7 +474,6 @@ article {
   }
 
   &[data-view="tweet"] {
-    text-align: left;
     font-size: var(--h4-size);
     color: var(--title-color);
   }
@@ -503,7 +492,7 @@ article {
   }
 }
 
-:where(ul, pre, blockquote) {
+:where(pre, blockquote) {
   margin-top: 1rem;
 }
 
@@ -576,7 +565,7 @@ nav.paging {
       background-color: var(--paging-text-color);
       mask-repeat: no-repeat;
       mask-size: contain;
-      transition: background-color 0.2s;
+      transition: background-color 0.15s;
     }
 
     &:hover::before {
@@ -601,7 +590,7 @@ nav.paging {
     }
   }
 
-  .key:before {
+  .key::before {
     content: "Ctrl + ⇆";
 
     @media (max-width: 430px),
@@ -615,7 +604,18 @@ nav.paging {
 footer {
   text-align: center;
   padding: 1rem 0;
-  opacity: 0.3;
-  font-size: var(--base-size);
   font-family: var(--title-font-family);
+  opacity: 0.3;
+  transition: opacity 0.15s;
+
+  /* small screens: 0.3 is almost invisible, and there's no hover to reveal it */
+  @media (width <=599px) {
+    opacity: 0.6;
+  }
+
+  /* the opacity is on footer itself, which a link can't override, so
+     brighten the whole footer while its link is hovered or focused */
+  &:has(a:is(:hover, :focus-visible)) {
+    opacity: 1;
+  }
 }
