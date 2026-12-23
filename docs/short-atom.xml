@@ -4,7 +4,18 @@
   <link href="https://fm.alexeypegov.com/short-atom.xml" rel="self" />
   <link href="https://fm.alexeypegov.com" />
   <id>https://fm.alexeypegov.com/</id>
-  <updated>2026-12-20T00:00:00+00:00</updated>
+  <updated>2026-12-23T00:00:00+00:00</updated>
+    <entry>
+      <title><![CDATA[FKJ - Tyber, 2026]]></title>
+      <link href="https://fm.alexeypegov.com/2026-12-23-fkj-tyber.html" />
+      <id>urn:uuid:92ae7681-22c4-346d-b841-871f38d970a5</id>
+      <updated>2026-12-23T00:00:00+00:00</updated>
+      <content type="text"><![CDATA[https://youtu.be/P3jw7MBYzAg]]></content>
+      <author>
+        <name>Алексей Пегов</name>
+        <email>iam@alexeypegov.com</email>
+      </author>
+    </entry>
     <entry>
       <title><![CDATA[Минотавр, 2026]]></title>
       <link href="https://fm.alexeypegov.com/2026-12-20-minotaur.html" />
@@ -99,17 +110,6 @@
       <id>urn:uuid:0e39a41a-0cee-3645-ad40-c291bea04b2f</id>
       <updated>2026-07-27T00:00:00+00:00</updated>
       <content type="text"><![CDATA[Даешь форенизацию!]]></content>
-      <author>
-        <name>Алексей Пегов</name>
-        <email>iam@alexeypegov.com</email>
-      </author>
-    </entry>
-    <entry>
-      <title><![CDATA[Почему тигры оранжевые]]></title>
-      <link href="https://fm.alexeypegov.com/2026-07-12-about-color.html" />
-      <id>urn:uuid:9b8cbeb2-1219-321d-a47e-4bd49e514361</id>
-      <updated>2026-07-12T00:00:00+00:00</updated>
-      <content type="text"><![CDATA[Почему тигры оранжевые]]></content>
       <author>
         <name>Алексей Пегов</name>
         <email>iam@alexeypegov.com</email>
